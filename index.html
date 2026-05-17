@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muhammet Hanifi Yıldırım</title>
+    
+    <link rel="icon" type="image/png" href="1icon.png">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@700;800&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Arka plan uzay görseli linki */
+            --space-img: url('https://wallpaper.forfun.com/fetch/2e/2e807f793eab47bbbcbfd7f5b89a37c4.jpeg');
+            --panel-bg: rgba(20, 20, 20, 0.75);  /* Şeffaf koyu panel */
+            --card-bg: rgba(15, 15, 15, 0.8);    /* Şeffaf koyu kutular */
+            --border-color: rgba(255, 255, 255, 0.15); /* İnce çizgiler */
+            --accent: #aa55ff;                  /* Parlak nebula moru */
+            --text-light: #ffffff;
+            --text-muted: #b0b0b0;
+        }
+
+        /* Yumuşak kayma efekti */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-image: var(--space-img);
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            color: var(--text-light);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Sinematik Grain (Kumlu) Doku Katmanı */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url('data:image/svg+xml,%3Csvg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noise"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/%3E%3C/feTurbulence%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noise)"/%3E%3C/svg%3E');
+            opacity: 0.06;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        /* Üst Bilgi Şeridi */
+        .archive-ticker {
+            width: 100%;
+            padding: 12px 5%;
+            border-bottom: 1px solid var(--border-color);
+            background-color: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(5px);
+            display: flex;
+            justify-content: space-between;
+            font-family: 'Space Mono', monospace;
+            font-size: 12px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        /* Sabit Üst Menü */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 5%;
+            border-bottom: 1px solid var(--border-color);
+            background-color: rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(5px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav .logo {
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+            font-size: 22px;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+            color: var(--text-light);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-family: 'Space Mono', monospace;
+            font-size: 13px;
+            text-transform: uppercase;
+            transition: color 0.3s;
+            opacity: 0.8;
+        }
+
+        nav ul li a:hover {
+            color: var(--accent);
+            opacity: 1;
+        }
+
+        /* Sağ Taraf Buton Grubu */
+        .nav-right-group {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        /* Dil Değiştirici Tasarımı */
+        .lang-switcher {
+            display: flex;
+            gap: 8px;
+            font-family: 'Space Mono', monospace;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .lang-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: color 0.2s;
+            padding: 2px 6px;
+        }
+
+        .lang-btn.active {
+            color: var(--accent);
+            border-bottom: 1px solid var(--accent);
+        }
+
+        .lang-btn:hover:not(.active) {
+            color: var(--text-light);
+        }
+
+        .lang-divider {
+            color: var(--border-color);
+        }
+
+        .btn-archive {
+            font-family: 'Space Mono', monospace;
+            border: 1px solid var(--text-light);
+            padding: 8px 16px;
+            text-decoration: none;
+            color: var(--text-light);
+            font-size: 12px;
+            text-transform: uppercase;
+            font-weight: 700;
+            transition: all 0.3s;
+            background-color: rgba(255, 255, 255, 0.05);
+            cursor: pointer;
+        }
+
+        .btn-archive:hover {
+            background-color: var(--text-light);
+            color: #000;
+        }
+
+        /* Main Layout */
+        .main-layout {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 5%;
+        }
+
+        /* Profil Paneli (Hakkımda) */
+        .profile-panel {
+            background-color: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            backdrop-filter: blur(12px);
+            color: #ffffff;
+            border-radius: 24px;
+            padding: 60px;
+            margin-top: 20px;
+            margin-bottom: 60px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+        }
+
+        .profile-panel h1 {
+            font-family: 'Syne', sans-serif;
+            font-size: 44px;
+            font-weight: 800;
+            text-transform: uppercase;
+            text-align: center;
+            margin-bottom: 40px;
+            color: #ffffff;
+            letter-spacing: -1px;
+        }
+
+        .hero-text {
+            font-size: 17px;
+            line-height: 1.7;
+            text-align: left;
+            max-width: 900px;
+            margin: 0 auto;
+            color: #f0f0f0;
+        }
+
+        .hero-text p {
+            margin-bottom: 20px;
+        }
+
+        .hero-text p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Bölüm Başlıkları */
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 15px;
+            margin-bottom: 40px;
+            margin-top: 60px;
+            padding-top: 20px; 
+        }
+
+        .section-header h2 {
+            font-family: 'Syne', sans-serif;
+            font-size: 28px;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .section-header .index-num {
+            font-family: 'Space Mono', monospace;
+            font-size: 16px;
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        /* Grid Sistemi */
+        .archive-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        /* Kart Yapısı */
+        .archive-card {
+            border: 1px solid var(--border-color);
+            background-color: var(--card-bg);
+            backdrop-filter: blur(8px);
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 280px;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .archive-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(170, 85, 255, 0.2);
+        }
+
+        /* Proje Kartı İçin Özel Simge Ayarı */
+        .project-link-img {
+            width: 70px;
+            height: 70px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .project-link-img:hover {
+            transform: scale(1.08);
+            box-shadow: 0 0 20px var(--accent);
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            font-family: 'Space Mono', monospace;
+            font-size: 12px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        .card-top .num {
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .card-main h3 {
+            font-family: 'Syne', sans-serif;
+            font-size: 22px;
+            text-transform: uppercase;
+            margin-top: 15px;
+            margin-bottom: 10px;
+            letter-spacing: -0.5px;
+        }
+
+        .card-main p {
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        .card-bottom {
+            margin-top: 20px;
+            font-family: 'Space Mono', monospace;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-light);
+            font-weight: 700;
+            opacity: 0.8;
+        }
+
+        /* CYBERPUNK POP-UP DESTEK TASARIMI */
+        .popup-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(10, 10, 10, 0.6);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .popup-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .popup-box {
+            background-color: rgba(20, 20, 20, 0.9);
+            border: 1px solid var(--border-color);
+            width: 90%;
+            max-width: 500px;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 25px 50px rgba(170, 85, 255, 0.15);
+            transform: scale(0.85);
+            transition: transform 0.3s ease;
+        }
+
+        .popup-overlay.active .popup-box {
+            transform: scale(1);
+        }
+
+        .popup-box h2 {
+            font-family: 'Syne', sans-serif;
+            font-size: 32px;
+            color: var(--text-light);
+            margin-bottom: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: -0.5px;
+        }
+
+        .popup-box p {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 25px;
+            font-family: 'Space Mono', monospace;
+        }
+
+        .popup-form {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            text-align: left;
+        }
+
+        .form-group label {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--accent);
+            font-family: 'Space Mono', monospace;
+            text-transform: uppercase;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 14px;
+            background-color: rgba(0, 0, 0, 0.5);
+            color: var(--text-light);
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: var(--accent);
+        }
+
+        .form-group textarea {
+            resize: none;
+            height: 120px;
+        }
+
+        .popup-buttons {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .btn-cancel {
+            background: transparent;
+            color: var(--text-muted);
+            border: 1px solid var(--border-color);
+            padding: 12px 24px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 13px;
+            font-family: 'Space Mono', monospace;
+            text-transform: uppercase;
+        }
+
+        .btn-submit {
+            background-color: var(--accent);
+            color: #ffffff;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 6px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 13px;
+            font-family: 'Space Mono', monospace;
+            text-transform: uppercase;
+            transition: opacity 0.2s;
+        }
+
+        .btn-submit:hover {
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="archive-ticker" id="anasayfa">
+        <span data-lang="tickerStatus">STATUS: DEEP SPACE SYSTEM</span>
+        <span>M. HANIFI YILDIRIM — PORTFOLIO V1.0</span>
+        <span data-lang="tickerRights">2026 // ALL RIGHTS RESERVED</span>
+    </div>
+
+    <nav>
+        <div class="logo">MHY//CODE</div>
+        <ul>
+            <li><a href="#anasayfa" data-lang="navHome">Ana Sayfa</a></li>
+            <li><a href="#hakkimda" data-lang="navAbout">Hakkımda</a></li>
+            <li><a href="#yetenekler" data-lang="navSkills">Yetenekler</a></li>
+            <li><a href="#projeler" data-lang="navProjects">Projeler</a></li>
+        </ul>
+        
+        <div class="nav-right-group">
+            <div class="lang-switcher">
+                <button class="lang-btn active" onclick="switchLanguage('tr')">TR</button>
+                <span class="lang-divider">|</span>
+                <button class="lang-btn" onclick="switchLanguage('en')">EN</button>
+            </div>
+            <button class="btn-archive" onclick="openPopup()" data-lang="navContact">İletişime Geç</button>
+        </div>
+    </nav>
+
+    <main class="main-layout">
+
+        <section class="profile-panel" id="hakkimda">
+            <h1 data-lang="profileTitle">Muhammet Hanifi Yıldırım</h1>
+            
+            <div class="hero-text" id="aboutText">
+                </div>
+        </section>
+
+        <div class="section-header" id="yetenekler">
+            <h2 data-lang="skillsTitle">YETENEKLERİM</h2>
+            <span class="index-num">[INDEX//01]</span>
+        </div>
+
+        <div class="archive-grid">
+            <div class="archive-card">
+                <div class="card-top">
+                    <span class="num">// 01</span>
+                    <span>GAME DEV</span>
+                </div>
+                <div class="card-main">
+                    <h3 data-lang="skill1Head">Oyun Mekanikleri & 3D Tasarım</h3>
+                    <p data-lang="skill1Desc">Unreal Engine mimarisini kullanarak oyun mekanikleri tasarlama, 3D dünyalar kurgulama ve Blender ile optimize 3D modeller üretme yeteneği.</p>
+                </div>
+                <div class="card-bottom">
+                    Tech: Unreal Engine / Blueprint / Blender
+                </div>
+            </div>
+
+            <div class="archive-card">
+                <div class="card-top">
+                    <span class="num">// 02</span>
+                    <span>MOBILE DEV</span>
+                </div>
+                <div class="card-main">
+                    <h3 data-lang="skill2Head">Mobil Uygulama Geliştirme</h3>
+                    <p data-lang="skill2Desc">React Native ve Kotlin teknolojileri ile hem Android hem de iOS platformlarında yüksek performanslı, kullanıcı odaklı, modern UX pratiklerine sahip tam kapsamlı mobil yazılımlar üretme.</p>
+                </div>
+                <div class="card-bottom">
+                    Tech: React Native / Kotlin / JavaScript
+                </div>
+            </div>
+
+            <div class="archive-card">
+                <div class="card-top">
+                    <span class="num">// 03</span>
+                    <span>DESKTOP & BACKEND</span>
+                </div>
+                <div class="card-main">
+                    <h3 data-lang="skill3Head">Sistem & Veri Yönetimi</h3>
+                    <p data-lang="skill3Desc">C# mimarisi ve .NET platformu ile masaüstü uygulamaları geliştirme, SQL veritabanı entegrasyonları ile güvenli ve kararlı veri akış süreçleri kurgulama.</p>
+                </div>
+                <div class="card-bottom">
+                    Tech: C# / .NET / SQL / Modern Mimari
+                </div>
+            </div>
+        </div>
+
+        <div class="section-header" id="projeler">
+            <h2 data-lang="projectsTitle">PROJELERİM</h2>
+            <span class="index-num">[INDEX//02]</span>
+        </div>
+
+        <div class="archive-grid">
+            <div class="archive-card" style="min-height: auto; height: auto;">
+                <div class="card-top">
+                    <span class="num">// PROJECT_01</span>
+                    <span data-lang="projectType">WEB APPLICATION</span>
+                </div>
+                <div class="card-main">
+                    <h3>Clena</h3>
+                    <p data-lang="projectDesc">Clena, modern ve minimalist bir karanlık tema mimarisiyle geliştirilmiş, cihaz galerisindeki gereksiz ekran görüntülerini, yinelenen fotoğrafları ve veri kalıntılarını gelişmiş algoritmalarla analiz eden yüksek performanslı bir veri optimizasyon asistanıdır. "Silmez — önerir. Karar sende kalır." vizyonuyla hareket eden uygulama, özel SVG grafik motoru sayesinde depolama dağılımını şeffaf bir şekilde görselleştirir. Entegre edilen whitelist (güvenli liste) kilit mekanizmasıyla değerli anıların yanlışlıkla silinmesini kalıcı olarak engellerken, kurumsal standartlardaki 5 saniyelik asenkron geri al sistemiyle son derece güvenli bir kullanıcı deneyimi sunar.</p>
+                    <div style="margin-top: 20px;">
+                        <a href="https://muhammet252.github.io/clena/Portfolyo/">
+                            <img src="1icon.png" alt="Proje Simgesi" class="project-link-img">
+                        </a>
+                    </div>
+                </div>
+                <div class="card-bottom" data-lang="projectStatus">
+                    Bağlantı Altyapısı Hazır // Tıklanabilir
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <div class="popup-overlay" id="supportPopup">
+        <div class="popup-box">
+            <h2 id="popupTitle" data-lang="popupTitle">Destek</h2>
+            <p>// EMISSION_ID: CONNECT_TO_MHY</p>
+            
+            <form class="popup-form" id="ajaxForm" action="https://formspree.io/f/xkoewdvy" method="POST">
+                <div class="form-group">
+                    <label for="email" id="labelEmail" data-lang="labelEmail">E-Posta Adresiniz</label>
+                    <input type="email" id="email" name="_replyto" placeholder="ornek@mail.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="message" id="labelMessage" data-lang="labelMessage">İletiniz</label>
+                    <textarea id="message" name="message" placeholder="Mesajınızı bu alana yazın..." required></textarea>
+                </div>
+                <div class="popup-buttons">
+                    <button type="button" class="btn-cancel" onclick="closePopup()" data-lang="btnCancel">Vazgeç</button>
+                    <button type="submit" class="btn-submit" id="submitBtn" data-lang="btnSubmit">Gönder</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const popup = document.getElementById("supportPopup");
+        const form = document.getElementById("ajaxForm");
+        const submitBtn = document.getElementById("submitBtn");
+
+        // Dil Veritabanı (İki dilde harfi harfine çeviri veri paketleri)
+        const translations = {
+            tr: {
+                tickerStatus: "DURUM: DERİN UZAY SİSTEMİ",
+                tickerRights: "2026 // TÜM HAKLARI SAKLIDIR",
+                navHome: "Ana Sayfa",
+                navAbout: "Hakkımda",
+                navSkills: "Yetenekler",
+                navProjects: "Projeler",
+                navContact: "İletişime Geç",
+                profileTitle: "Muhammet Hanifi Yıldırım",
+                skillsTitle: "YETENEKLERİM",
+                skill1Head: "Oyun Mekanikleri & 3D Tasarım",
+                skill1Desc: "Unreal Engine mimarisini kullanarak oyun mekanikleri tasarlama, 3D dünyalar kurgulama ve Blender ile optimize 3D modeller üretme yeteneği.",
+                skill2Head: "Mobil Uygulama Geliştirme",
+                skill2Desc: "React Native ve Kotlin teknolojileri ile hem Android hem de iOS platformlarında yüksek performanslı, kullanıcı odaklı, modern UX pratiklerine sahip tam kapsamlı mobil yazılımlar üretme.",
+                skill3Head: "Sistem & Veri Yönetimi",
+                skill3Desc: "C# mimarisi ve .NET platformu ile masaüstü uygulamaları geliştirme, SQL veritabanı entegrasyonları ile güvenli ve kararlı veri akış süreçleri kurgulama.",
+                projectsTitle: "PROJELERİM",
+                projectType: "WEB UYGULAMASI",
+                projectDesc: "Clena, modern ve minimalist bir karanlık tema mimarisiyle geliştirilmiş, cihaz galerisindeki gereksiz ekran görüntülerini, yinelenen fotoğrafları ve veri kalıntılarını gelişmiş algoritmalarla analiz eden yüksek performanslı bir veri optimizasyon asistanıdır. \"Silmez — önerir. Karar sende kalır.\" vizyonuyla hareket eden uygulama, özel SVG grafik motoru sayesinde depolama dağılımını şeffaf bir şekilde görselleştirir. Entegre edilen whitelist (güvenli liste) kilit mekanizmasıyla değerli anıların yanlışlıkla silinmesini kalıcı olarak engellerken, kurumsal standartlardaki 5 saniyelik asenkron geri al sistemiyle son derece güvenli bir kullanıcı deneyimi sunar.",
+                projectStatus: "Bağlantı Altyapısı Hazır // Tıklanabilir",
+                popupTitle: "Destek",
+                labelEmail: "E-Posta Adresiniz",
+                labelMessage: "İletiniz",
+                btnCancel: "Vazgeç",
+                btnSubmit: "Gönder",
+                sendingBtn: "Aktarılıyor...",
+                inputMsgPlace: "Mesajınızı bu alana yazın..."
+            },
+            en: {
+                tickerStatus: "STATUS: DEEP SPACE SYSTEM",
+                tickerRights: "2026 // ALL RIGHTS RESERVED",
+                navHome: "Home",
+                navAbout: "About",
+                navSkills: "Skills",
+                navProjects: "Projects",
+                navContact: "Contact Me",
+                profileTitle: "Muhammet Hanifi Yıldırım",
+                skillsTitle: "MY SKILLS",
+                skill1Head: "Game Mechanics & 3D Design",
+                skill1Desc: "Ability to design game mechanics using Unreal Engine architecture, construct 3D worlds, and produce optimized 3D models with Blender.",
+                skill2Head: "Mobile Application Development",
+                skill2Desc: "Producing full-stack mobile software with high performance, user-oriented, modern UX practices on both Android and iOS platforms using React Native and Kotlin technologies.",
+                skill3Head: "System & Data Management",
+                skill3Desc: "Developing desktop applications with C# architecture and .NET platform, constructing secure and stable data flow processes with SQL database integrations.",
+                projectsTitle: "MY PROJECTS",
+                projectType: "WEB APPLICATION",
+                projectDesc: "Clena is a high-performance data optimization assistant developed with a modern and minimalist dark theme architecture, analyzing unnecessary screenshots, duplicate photos, and data residues in your device gallery with advanced algorithms. Operating with the vision \"It doesn't delete — it suggests. The decision is yours.\", the application transparently visualizes storage distribution thanks to its custom SVG graphics engine. While permanently preventing valuable memories from being accidentally deleted with the integrated whitelist lock mechanism, it offers a highly secure user experience with an enterprise-standard 5-second asynchronous undo system.",
+                projectStatus: "Connection Infrastructure Ready // Clickable",
+                popupTitle: "Support",
+                labelEmail: "Your E-Mail Address",
+                labelMessage: "Your Message",
+                btnCancel: "Cancel",
+                btnSubmit: "Submit",
+                sendingBtn: "Transferring...",
+                inputMsgPlace: "Write your message here..."
+            }
+        };
+
+        // Hakkımda alanındaki paragrafların dilli veri paketi
+        const aboutParagraphs = {
+            tr: [
+                "Ben, hayalleri koda dönüştürmeyi solventsiz seven, kararlı ve vizyon sahibi bir yazılım geliştiricisiyim. Dijital dünyalar yaratma tutkum, beni Unreal Engine ile oyunlar tasarlamaya ve hem mobil hem de masaüstü platformlarda sorunsuz çalışan kullanıcı odaklı uygulamalar geliştirmeye yönlendiriyor.",
+                "Şu anda bilgisayar programcılığı okuyorum ve modern yazılım mimarilerini araştırıyorum.",
+                "Oyun mekanikleri ve 3D dünyalar tasarlamak benim en büyük hobim ve mesleğim.",
+                "C#, Kotlin ve React gibi teknolojileri kullanarak tam kapsamlı geliştirme süreçlerinde projeler geliştiriyorum.",
+                "Amacım her zaman sınırları zorlamak ve yüksek görsel estetiğe sahip, high-performance yazılımlar sunmaktır."
+            ],
+            en: [
+                "I am a determined and visionary software developer who loves turning dreams into code seamlessly. My passion for creating digital worlds leads me to design games with Unreal Engine and develop user-oriented applications that run smoothly on both mobile and desktop platforms.",
+                "I am currently studying computer programming and researching modern software architectures.",
+                "Designing game mechanics and 3D worlds is my greatest hobby and profession.",
+                "I develop projects in full-stack development processes using technologies like C#, Kotlin, and React.",
+                "My goal is always to push the boundaries and deliver high-performance software with high visual aesthetics."
+            ]
+        };
+
+        // Dil Değiştirme Fonksiyonu
+        function switchLanguage(lang) {
+            // Aktif dili hafızaya kaydet
+            localStorage.setItem('selectedLang', lang);
+
+            // Butonların aktiflik durumunu güncelle
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if(btn.getAttribute('onclick').includes(lang)) {
+                    btn.classList.add('active');
+                }
+            });
+
+            // Tüm data-lang öznitelikli elementleri tarayıp eşle
+            document.querySelectorAll('[data-lang]').forEach(element => {
+                const key = element.getAttribute('data-lang');
+                if (translations[lang][key]) {
+                    element.innerHTML = translations[lang][key];
+                }
+            });
+
+            // Form elementlerinin özel placeholder alanlarını uyarla
+            document.getElementById('message').placeholder = translations[lang]['inputMsgPlace'];
+
+            // Hakkımda yazı katmanını dinamik oluştur
+            const aboutContainer = document.getElementById('aboutText');
+            aboutContainer.innerHTML = '';
+            aboutParagraphs[lang].forEach(pText => {
+                const p = document.createElement('p');
+                p.innerHTML = pText;
+                aboutContainer.appendChild(p);
+            });
+        }
+
+        // Sayfa İlk Açıldığında Çalışacak Sistem (Varsayılan dili algılar)
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedLang = localStorage.getItem('selectedLang') || 'tr';
+            switchLanguage(savedLang);
+        });
+
+        // Formspree AJAX Gönderim Yapısı
+        form.addEventListener("submit", function(e) {
+            e.preventDefault(); 
+            
+            const currentLang = localStorage.getItem('selectedLang') || 'tr';
+            submitBtn.innerHTML = translations[currentLang]['sendingBtn'];
+            submitBtn.disabled = true;
+
+            const formData = new FormData(form);
+            
+            fetch(form.action, {
+                method: 'POST',
+                body: formData,
+                headers: {
+                    'Accept': 'application/json'
+                }
+            })
+            .then(response => {
+                if (response.ok) {
+                    form.reset(); 
+                    closePopup(); 
+                } else {
+                    alert(currentLang === 'tr' ? "Sistemde bir arıza oluştu, tekrar deneyin." : "An error occurred in the system, please try again.");
+                }
+            })
+            .catch(error => {
+                alert(currentLang === 'tr' ? "Bağlantı kopukluğu yaşandı kanka." : "Connection loss occurred.");
+            })
+            .finally(() => {
+                submitBtn.innerHTML = translations[currentLang]['btnSubmit'];
+                submitBtn.disabled = false;
+            });
+        });
+
+        function openPopup() {
+            popup.classList.add("active");
+        }
+
+        function closePopup() {
+            popup.classList.remove("active");
+        }
+
+        window.onclick = function(event) {
+            if (event.target == popup) {
+                closePopup();
+            }
+        }
+    </script>
+
+</body>
+</html>
